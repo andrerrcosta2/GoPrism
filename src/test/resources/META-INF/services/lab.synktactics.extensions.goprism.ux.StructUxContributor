@@ -1,0 +1,5 @@
+lab.synktactics.extensions.goprism.ux.contributors.LayoutUxContributor
+lab.synktactics.extensions.goprism.ux.contributors.PointerUxContributor
+lab.synktactics.extensions.goprism.ux.contributors.CopySafetyUxContributor
+lab.synktactics.extensions.goprism.ux.contributors.ReferenceUxContributor
+lab.synktactics.extensions.goprism.ux.contributors.OptimizationUxContributor

@@ -1,0 +1,61 @@
+<!-- Plugin Configuration File: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
+<idea-plugin>
+    <!-- Unique identifier of the plugin. It should be FQN, cannot be changed between the plugin versions. -->
+    <id>lab.synktactics.extensions.goprism</id>
+    <!-- Product and plugin compatibility requirements.
+     Read more: https://plugins.jetbrains.com/docs/intellij/plugin-compatibility.html -->
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.lang</depends>
+    <depends>org.jetbrains.plugins.go</depends>
+<!--    <depends>com.intellij.modules.go</depends>-->
+<!--    <depends>com.goide</depends>-->
+
+    <!-- Public plugin name should be written in Title Case.
+         Guidelines: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-name -->
+    <name>GoPrism</name>
+
+
+
+    <!-- A displayed Vendor name or Organization ID displayed on the Plugins Page. -->
+    <vendor url="https://github.com/synktactics-lab">synktactics.lab</vendor>
+
+    <!-- Description of the plugin displayed on the Plugin Page and IDE Plugin Manager.
+         Guidelines: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-description -->
+    <description><![CDATA[
+GoPrism helps Go developers inspect struct memory layout directly in GoLand.
+
+It shows size, alignment, field offsets, and padding for Go structs, then offers an optimization action when fields can be reordered to reduce wasted space.
+
+Current features:
+<ul>
+<li>Struct size and alignment indicators above declarations</li>
+<li>Inline field offset and padding visualization</li>
+<li>Offset table, memory range, heatmap, and raw struct views</li>
+<li>One-click field reordering to optimize struct padding</li>
+<li>Struct locking for types that should not be automatically reordered</li>
+</ul>
+]]></description>
+
+    <!-- Extensions defined by the plugin.
+         Read more: https://plugins.jetbrains.com/docs/intellij/plugin-extension-points.html -->
+    <extensions defaultExtensionNs="com.intellij">
+        <notificationGroup id="goprism" displayType="BALLOON" />
+
+        <codeInsight.inlayProvider
+                language="go"
+                implementationClass="lab.synktactics.extensions.goprism.ux.providers.StructTableInlayHintsProvider"/>
+
+        <codeInsight.daemonBoundCodeVisionProvider
+                implementation="lab.synktactics.extensions.goprism.ux.providers.OptionsProvider"/>
+
+        <codeInsight.daemonBoundCodeVisionProvider
+                implementation="lab.synktactics.extensions.goprism.ux.providers.UxLayoutProvider"/>
+
+        <codeInsight.daemonBoundCodeVisionProvider
+                implementation="lab.synktactics.extensions.goprism.ux.providers.UxActionsProvider"/>
+
+    </extensions>
+    <!--    GoLand 2025.2-->
+    <idea-version since-build="252"/>
+
+</idea-plugin>
