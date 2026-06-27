@@ -62,9 +62,6 @@ intellijPlatform {
         ideaVersion {
             sinceBuild = "252.25557"
         }
-        productDescriptor {
-            code = "GO"
-        }
         changeNotes = """
             <ul>
                 <li>Initial public release.</li>
