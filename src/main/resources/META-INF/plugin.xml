@@ -36,6 +36,46 @@ Current features:
 </ul>
 ]]></description>
 
+    <change-notes><![CDATA[
+    <h3>1.0.1</h3>
+    <h4>Bug Fixes</h4>
+    <ul>
+        <li>Fixed layout resolution for user-defined type aliases (e.g., <code>type MyInt int64</code>)</li>
+        <li>Fixed false positive "infinite recursion" detection for structs containing other struct types as fields</li>
+        <li>Fixed layout calculation for arrays of structs and slices of structs</li>
+        <li>Fixed pointer type layout detection - pointers now correctly report WORD size instead of the pointed type's size</li>
+        <li>Fixed struct field type resolution through multiple levels of type aliases</li>
+    </ul>
+    <h4>New Features</h4>
+    <ul>
+        <li>Added support for generic type parameters with resolvable bounds:
+            <ul>
+                <li>Slice constraints: <code>[S []E]</code> resolves to slice layout</li>
+                <li>Interface constraints: <code>[T KnownInterface]</code> resolves to interface layout</li>
+                <li>Concrete type constraints: <code>[T SimpleStruct]</code> resolves to struct layout</li>
+                <li>Tilde constraints: <code>[S ~[]E]</code> properly unwraps approximation operator</li>
+            </ul>
+        </li>
+        <li>Unbounded generic parameters (<code>[T any]</code>) now correctly show "undefined layout" instead of crashing</li>
+        <li>Structs with mixed bounded/unbounded generic fields now partially resolve where possible</li>
+    </ul>
+    <h4>Architecture Improvements</h4>
+    <ul>
+        <li>Complete rewrite of type resolution pipeline for better maintainability and correctness</li>
+        <li>Unified type classification into a single <code>Golang.Type</code> sealed hierarchy</li>
+        <li>Removed redundant classification layer - resolution now produces typed results directly</li>
+    </ul>
+    <h4>Known Issues</h4>
+    <ul>
+        <li><b>IntelliJ Go Plugin Parser Bug:</b> Generic pointer constraints using bracket syntax
+            (e.g., <code>[T *int32]</code>) are incorrectly parsed as array types by the IDE.
+            This affects types like <code>type Ptr[T *int32] struct { ... }</code> where the
+            constraint is misinterpreted as an array declaration. We recommend using
+            parenthesized syntax <code>[T interface{*int32}]</code> as a workaround.
+            This issue has been reported to JetBrains.</li>
+    </ul>
+]]></change-notes>
+
     <!-- Extensions defined by the plugin.
          Read more: https://plugins.jetbrains.com/docs/intellij/plugin-extension-points.html -->
     <extensions defaultExtensionNs="com.intellij">

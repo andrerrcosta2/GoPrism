@@ -5,9 +5,11 @@ import com.intellij.openapi.util.Key
 import com.intellij.psi.util.CachedValue
 import com.intellij.psi.util.CachedValuesManager
 import com.intellij.psi.util.CachedValueProvider
+import lab.synktactics.extensions.goprism.domain.core.model.LayoutState
 import lab.synktactics.extensions.goprism.domain.core.model.LockStruct
 import lab.synktactics.extensions.goprism.domain.core.model.StructUxState
 import lab.synktactics.extensions.goprism.domain.service.analyzers.AnnotationAnalyzer
+import lab.synktactics.extensions.goprism.domain.service.analyzers.UndefinedLayoutAnalysis
 import lab.synktactics.extensions.goprism.domain.service.analyzers.ValidStructLayoutAnalysis
 import lab.synktactics.extensions.goprism.domain.service.analyzers.layoutAnalysis
 
@@ -51,12 +53,10 @@ class GoPrismMemo(val type: GoStructType) : MemoContext {
 fun GoPrismMemo.uxState(): StructUxState =
     getOrPut("ux.state") {
 
-        val annotation =
-            AnnotationAnalyzer
+        val annotation = AnnotationAnalyzer
                 .analyze(type)
 
-        val layout =
-            layoutAnalysis()
+        val analysis = layoutAnalysis()
 
         StructUxState(
             lock =
@@ -64,9 +64,11 @@ fun GoPrismMemo.uxState(): StructUxState =
                     locked = annotation.isLocked,
                     reason = annotation.reason
                 ),
+            layout = when (analysis) {
+                is ValidStructLayoutAnalysis if analysis.size == analysis.optimal.size -> LayoutState.OPTIMIZED
+                is UndefinedLayoutAnalysis -> LayoutState.UNDEFINED
+                else -> LayoutState.SUBOPTIMIZED
+            }
 
-            optimized =
-                layout is ValidStructLayoutAnalysis &&
-                        layout.size == layout.optimal.size
         )
     }

@@ -1,7 +1,6 @@
 package lab.synktactics.extensions.goprism.config
 
 import com.intellij.psi.PsiFile
-import com.intellij.testFramework.fixtures.BasePlatformTestCase
 
 abstract class GolangTestCase : GoPrismTestCase() {
 

@@ -23,7 +23,10 @@ object UiThemes {
         )
 
     val COLORS_NEUTRAL =
-        JBColor.GRAY
+        JBColor(
+            0x1565C0,
+            0x64B5F6
+    )
 }
 
 private val superscripts = mapOf(

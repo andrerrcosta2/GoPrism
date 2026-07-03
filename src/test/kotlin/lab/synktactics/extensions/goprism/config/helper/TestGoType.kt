@@ -33,7 +33,7 @@ sealed interface TestGoFile {
     }
 }
 
-fun GoFile.findType(name: String): GoTypeSpec {
+fun GoFile.findTypeSpec(name: String): GoTypeSpec {
     return PsiTreeUtil.findChildrenOfType(
         this,
         GoTypeSpec::class.java
@@ -42,8 +42,12 @@ fun GoFile.findType(name: String): GoTypeSpec {
     }
 }
 
+fun GoFile.findType(name: String): GoType {
+    return findTypeSpec(name).specType
+}
+
 fun GoFile.findStruct(name: String): GoStructType {
-    val spec = findType(name)
+    val spec = findTypeSpec(name)
     return PsiTreeUtil.findChildOfType(
         spec,
         GoStructType::class.java

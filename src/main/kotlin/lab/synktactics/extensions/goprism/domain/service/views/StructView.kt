@@ -49,6 +49,7 @@ object StructView {
     fun table(struct: Golang.Struct, default: Golang.Struct.Valid): String = buildString {
         val (target, header) = when (struct) {
             is Golang.Struct.Valid -> struct to ""
+            is Golang.Struct.Undefined -> default to invalidHeader(struct.reason)
             is Golang.Struct.Invalid -> default to invalidHeader(struct.reason)
         }
 
@@ -72,6 +73,7 @@ object StructView {
     fun range(struct: Golang.Struct, default: Golang.Struct.Valid): String = buildString {
         val (target, header) = when (struct) {
             is Golang.Struct.Valid -> struct to ""
+            is Golang.Struct.Undefined -> default to invalidHeader(struct.reason)
             is Golang.Struct.Invalid -> default to invalidHeader(struct.reason)
         }
 
@@ -90,6 +92,7 @@ object StructView {
     fun heatmap(struct: Golang.Struct, default: Golang.Struct.Valid): String {
         val (target, header) = when (struct) {
             is Golang.Struct.Valid -> struct to ""
+            is Golang.Struct.Undefined -> default to invalidHeader(struct.reason)
             is Golang.Struct.Invalid -> default to invalidHeader(struct.reason)
         }
 
@@ -112,6 +115,7 @@ object StructView {
     fun optimized(struct: Golang.Struct, default: Golang.Struct.Valid): String = buildString {
         val (target, header) = when (struct) {
             is Golang.Struct.Valid -> struct to ""
+            is Golang.Struct.Undefined -> default to invalidHeader(struct.reason)
             is Golang.Struct.Invalid -> default to invalidHeader(struct.reason)
         }
 

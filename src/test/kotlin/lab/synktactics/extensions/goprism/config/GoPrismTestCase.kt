@@ -1,8 +1,11 @@
 package lab.synktactics.extensions.goprism.config
 
+import com.intellij.openapi.diagnostic.Logger
 import com.intellij.testFramework.fixtures.BasePlatformTestCase
 
-abstract class GoPrismTestCase: BasePlatformTestCase() {
+abstract class GoPrismTestCase : BasePlatformTestCase() {
+    private val logger = Logger.getInstance("lab.synktactics.extensions.goprism.testcase")
+
     protected fun enableLogs() {
         System.setProperty(
             "goprism.flowlog",
@@ -15,5 +18,14 @@ abstract class GoPrismTestCase: BasePlatformTestCase() {
             "goprism.flowlog",
             "false"
         )
+    }
+
+    protected fun debug(vararg items: Any?) {
+
+        items.forEach {
+            println("\n\n⚡ [GoPrism-Test] $it")
+            logger.debug("$it}")
+        }
+
     }
 }

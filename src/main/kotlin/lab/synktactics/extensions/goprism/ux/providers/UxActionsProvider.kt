@@ -12,6 +12,7 @@ import com.intellij.openapi.editor.Editor
 import com.intellij.openapi.util.TextRange
 import com.intellij.psi.PsiFile
 import com.intellij.psi.util.PsiTreeUtil
+import lab.synktactics.extensions.goprism.domain.core.model.LayoutState
 import lab.synktactics.extensions.goprism.domain.service.features.applyOptimization
 import lab.synktactics.extensions.goprism.stores.GoPrismMemo
 import lab.synktactics.extensions.goprism.stores.uxState
@@ -51,7 +52,7 @@ class UxActionsProvider :
                 )
 
             when {
-                !state.lock.locked && !state.optimized -> {
+                !state.lock.locked && state.layout == LayoutState.SUBOPTIMIZED -> {
 
                     entries +=
                         range to

@@ -106,7 +106,7 @@ fun applyOptimization(
     flowLogger.log("analysis=${analysis::class.simpleName}")
 
     val valid = analysis as? ValidStructLayoutAnalysis ?: run {
-        flowLogger.log("analysis invalid")
+        flowLogger.log("analysis invalid or undefined")
         return
     }
 

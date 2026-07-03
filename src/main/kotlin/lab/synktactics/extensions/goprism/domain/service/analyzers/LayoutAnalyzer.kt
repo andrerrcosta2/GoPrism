@@ -12,6 +12,7 @@ object LayoutAnalyzer : GoStructAnalyzer<StructLayoutAnalysis> {
         val struct = when (val s = Golang.Struct.from(ctx.type)) {
             is Golang.Struct.Valid -> s
             is Golang.Struct.Invalid -> return ErrorLayoutAnalyzes(s)
+            is Golang.Struct.Undefined -> return UndefinedLayoutAnalysis(s)
         }
 
         val padding = struct.fields.sumOf { it.padding }
@@ -69,11 +70,24 @@ data class ErrorLayoutAnalyzes(override val struct: Golang.Struct.Invalid) : Str
         get() = 1
 }
 
+data class UndefinedLayoutAnalysis(override val struct: Golang.Struct.Undefined) : StructLayoutAnalysis {
+    override val padding: Int
+        get() = -1
+    override val optimal: OptimalStructLayout
+        get() = OptimalStructLayout(-1, emptyList())
+    override val size: Int
+        get() = -1
+    override val align: Int
+        get() = 1
+}
+
 fun StructLayoutAnalysis.classifyStruct(): String {
     return when (this) {
-
         is ErrorLayoutAnalyzes ->
             "invalid: ${struct.reason}"
+
+        is UndefinedLayoutAnalysis ->
+            "undefined: ${struct.reason}"  // ← ADICIONE ESTE CASE
 
         is ValidStructLayoutAnalysis -> {
             when {
@@ -83,10 +97,9 @@ fun StructLayoutAnalysis.classifyStruct(): String {
             }
         }
 
-        else -> "missing analysis"
+        else -> "missing struct analysis. this is most likely a bug"
     }
 }
-
 
 fun GoPrismMemo.layoutAnalysis(): StructLayoutAnalysis =
     getOrPut(LayoutAnalyzer) {

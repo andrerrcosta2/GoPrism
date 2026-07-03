@@ -15,6 +15,7 @@ import com.intellij.psi.PsiFile
 import com.intellij.psi.util.PsiTreeUtil
 import com.intellij.ui.SimpleTextAttributes
 import lab.synktactics.extensions.goprism.config.flowLogger
+import lab.synktactics.extensions.goprism.domain.core.model.LayoutState
 import lab.synktactics.extensions.goprism.domain.service.analyzers.classifyStruct
 import lab.synktactics.extensions.goprism.domain.service.analyzers.layoutAnalysis
 import lab.synktactics.extensions.goprism.stores.GoPrismMemo
@@ -67,24 +68,25 @@ class UxLayoutProvider : DaemonBoundCodeVisionProvider {
 
             flowLogger.log("ANALYSIS: $analysis")
 
-            val state =
-                ctx.uxState()
+            val state = ctx.uxState()
 
             flowLogger.log("STATE: $state")
 
             val richText = RichText()
 
-            val color =
-                when {
-                    state.lock.locked ->
-                        UiThemes.COLORS_LOCKED
+            val color = when {
+                state.lock.locked ->
+                    UiThemes.COLORS_LOCKED
 
-                    state.optimized ->
-                        UiThemes.COLORS_OPTIMAL
+                state.layout == LayoutState.OPTIMIZED ->
+                    UiThemes.COLORS_OPTIMAL
 
-                    else ->
-                        UiThemes.COLORS_SUBOPTIMAL
-                }
+                state.layout == LayoutState.UNDEFINED ->
+                    UiThemes.COLORS_NEUTRAL
+
+                else ->
+                    UiThemes.COLORS_SUBOPTIMAL
+            }
 
 
             // Colored style

@@ -3,7 +3,7 @@ package lab.synktactics.extensions.goprism.domain.service.features
 import lab.synktactics.extensions.goprism.config.GolangTestCase
 import lab.synktactics.extensions.goprism.config.helper.TestGoFile
 import lab.synktactics.extensions.goprism.config.helper.findStruct
-import lab.synktactics.extensions.goprism.config.helper.findType
+import lab.synktactics.extensions.goprism.config.helper.findTypeSpec
 
 class ProjectFeaturesTest: GolangTestCase() {
 
@@ -20,7 +20,7 @@ class ProjectFeaturesTest: GolangTestCase() {
             )
 
         val spec =
-            file.findType("MyData")
+            file.findTypeSpec("MyData")
 
         println(spec.parent)
         println(spec.parent.parent)
